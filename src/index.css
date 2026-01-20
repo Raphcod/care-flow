@@ -1,0 +1,282 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Hospital Management System - Healthcare Design System
+   Colors: Medical Blue & White with clinical precision
+   All colors in HSL format
+*/
+
+@layer base {
+  :root {
+    /* Core backgrounds */
+    --background: 210 33% 98%;
+    --foreground: 215 25% 15%;
+
+    /* Card & surfaces */
+    --card: 0 0% 100%;
+    --card-foreground: 215 25% 15%;
+
+    /* Popover */
+    --popover: 0 0% 100%;
+    --popover-foreground: 215 25% 15%;
+
+    /* Primary - Medical Blue */
+    --primary: 210 100% 40%;
+    --primary-foreground: 0 0% 100%;
+    --primary-hover: 210 100% 35%;
+    --primary-light: 210 100% 95%;
+
+    /* Secondary - Light Blue Gray */
+    --secondary: 210 25% 93%;
+    --secondary-foreground: 215 25% 25%;
+
+    /* Muted */
+    --muted: 210 20% 96%;
+    --muted-foreground: 215 15% 50%;
+
+    /* Accent - Teal for positive actions */
+    --accent: 174 72% 40%;
+    --accent-foreground: 0 0% 100%;
+    --accent-light: 174 72% 95%;
+
+    /* Destructive - Medical Alert Red */
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+    --destructive-light: 0 72% 95%;
+
+    /* Warning - Amber */
+    --warning: 38 92% 50%;
+    --warning-foreground: 0 0% 100%;
+    --warning-light: 38 92% 95%;
+
+    /* Success - Green */
+    --success: 142 72% 40%;
+    --success-foreground: 0 0% 100%;
+    --success-light: 142 72% 95%;
+
+    /* Info - Blue */
+    --info: 200 98% 45%;
+    --info-foreground: 0 0% 100%;
+    --info-light: 200 98% 95%;
+
+    /* Borders & inputs */
+    --border: 214 25% 88%;
+    --input: 214 25% 88%;
+    --ring: 210 100% 40%;
+
+    --radius: 0.5rem;
+
+    /* Sidebar - Navigation */
+    --sidebar-background: 215 30% 18%;
+    --sidebar-foreground: 210 20% 85%;
+    --sidebar-primary: 210 100% 50%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 215 30% 25%;
+    --sidebar-accent-foreground: 210 20% 95%;
+    --sidebar-border: 215 25% 25%;
+    --sidebar-ring: 210 100% 50%;
+
+    /* Status colors */
+    --status-online: 142 72% 45%;
+    --status-offline: 0 0% 60%;
+    --status-busy: 38 92% 50%;
+    --status-critical: 0 72% 51%;
+
+    /* Role-specific accents */
+    --role-admin: 262 83% 58%;
+    --role-doctor: 210 100% 40%;
+    --role-nurse: 174 72% 40%;
+    --role-receptionist: 38 92% 50%;
+    --role-lab: 280 65% 50%;
+    --role-pharmacy: 142 72% 40%;
+  }
+
+  .dark {
+    --background: 215 30% 10%;
+    --foreground: 210 20% 95%;
+
+    --card: 215 30% 14%;
+    --card-foreground: 210 20% 95%;
+
+    --popover: 215 30% 14%;
+    --popover-foreground: 210 20% 95%;
+
+    --primary: 210 100% 50%;
+    --primary-foreground: 0 0% 100%;
+    --primary-hover: 210 100% 55%;
+    --primary-light: 210 100% 20%;
+
+    --secondary: 215 25% 20%;
+    --secondary-foreground: 210 20% 90%;
+
+    --muted: 215 25% 18%;
+    --muted-foreground: 215 15% 60%;
+
+    --accent: 174 72% 45%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 62% 45%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 215 25% 22%;
+    --input: 215 25% 22%;
+    --ring: 210 100% 50%;
+
+    --sidebar-background: 215 35% 8%;
+    --sidebar-foreground: 210 20% 85%;
+    --sidebar-primary: 210 100% 55%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 215 30% 15%;
+    --sidebar-accent-foreground: 210 20% 95%;
+    --sidebar-border: 215 25% 18%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  }
+
+  /* Custom scrollbar for medical dashboard */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-muted;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-border rounded-full;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-muted-foreground/50;
+  }
+}
+
+@layer components {
+  /* Status badge variants */
+  .status-badge {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium;
+  }
+
+  .status-online {
+    @apply bg-success-light text-success;
+  }
+
+  .status-offline {
+    @apply bg-muted text-muted-foreground;
+  }
+
+  .status-critical {
+    @apply bg-destructive-light text-destructive;
+  }
+
+  .status-warning {
+    @apply bg-warning-light text-warning;
+  }
+
+  /* Card variants for dashboard */
+  .dashboard-card {
+    @apply bg-card rounded-lg border border-border shadow-sm p-6 transition-all duration-200;
+  }
+
+  .dashboard-card:hover {
+    @apply shadow-md border-primary/20;
+  }
+
+  /* Stat card for metrics */
+  .stat-card {
+    @apply dashboard-card flex flex-col;
+  }
+
+  /* Navigation active state */
+  .nav-active {
+    @apply bg-sidebar-accent text-sidebar-primary-foreground;
+  }
+
+  /* Form input focus states */
+  .form-input-focus {
+    @apply focus:ring-2 focus:ring-primary focus:border-primary;
+  }
+
+  /* Table row hover */
+  .table-row-hover {
+    @apply hover:bg-primary-light/50 transition-colors;
+  }
+
+  /* Offline indicator */
+  .offline-banner {
+    @apply bg-warning text-warning-foreground px-4 py-2 text-center text-sm font-medium;
+  }
+
+  .online-banner {
+    @apply bg-success text-success-foreground px-4 py-2 text-center text-sm font-medium;
+  }
+}
+
+@layer utilities {
+  /* Animation utilities */
+  .animate-fade-in {
+    animation: fadeIn 0.3s ease-out;
+  }
+
+  .animate-slide-in {
+    animation: slideIn 0.3s ease-out;
+  }
+
+  .animate-pulse-soft {
+    animation: pulseSoft 2s infinite;
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes slideIn {
+    from {
+      opacity: 0;
+      transform: translateY(-10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes pulseSoft {
+    0%, 100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.7;
+    }
+  }
+
+  /* Glass effect for overlays */
+  .glass {
+    @apply backdrop-blur-sm bg-background/80;
+  }
+
+  /* Healthcare-specific shadows */
+  .shadow-card {
+    box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.05), 0 1px 2px -1px rgb(0 0 0 / 0.05);
+  }
+
+  .shadow-card-hover {
+    box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.07), 0 2px 4px -2px rgb(0 0 0 / 0.05);
+  }
+}
